@@ -819,7 +819,7 @@ const shUp=async()=>{if(!SH)return;if(!SHOK){SHM='雲端數據還在讀取中，
 const shDown=()=>{if(!SHD){SHM='雲端目前沒有數據。';draw();return}shApply(SHD);save();SHM='已下載雲端數據，套用到你的材料單價與遊戲幣行情。';draw()};
 const shLine=()=>{const t=SHAT?new Date(SHAT).toLocaleString('zh-TW',{hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
  if(!SH)return `<div class="shs" role="status"><b>雲端數據</b>從 GitHub 網頁上的 market.json 讀取材料單價與遊戲幣行情，可自行選擇是否下載；網站管理者匯出 market.json 後上傳到 GitHub，就能更新大家的雲端數據。<div class="tb" style="padding:6px 0 0"><button type="button" data-sh="g">下載雲端數據</button><button type="button" data-sh="m">匯出 market.json（給管理者上傳）</button></div><details class="shu"><summary>雲端數據網址</summary><label>market.json 網址<input type="url" data-cu value="${esc(st.cu||'market.json')}" placeholder="market.json"></label><p class="cxn">網頁和 market.json 放在同一個 GitHub 網頁時，維持預設的 market.json 即可；放在別的地方時，填入完整網址，例如 https://帳號.github.io/儲存庫名稱/market.json。</p></details>${SHM?`<span>${SHM}</span>`:''}</div>`;
- return `<div class="shs" role="status"><b>雲端數據</b>${SHOK?(t?`雲端最後更新：${t}`:'雲端目前沒有數據'):'讀取中…'}。材料單價與遊戲幣行情可以自行選擇上傳或下載，不會自動覆蓋你的數字。<div class="tb" style="padding:6px 0 0"><button type="button" data-sh="d"${SHD?'':' disabled'}>下載雲端數據</button><button type="button" data-sh="u"${SHRO?' disabled':''}>上傳我的數據到雲端</button></div>${SHM?`<span>${SHM}</span>`:''}</div>`};
+ return `<div class="shs" role="status"><b>雲端數據</b>${SHOK?(t?`雲端最後更新：${t}`:'雲端目前沒有數據'):'讀取中…'}。材料單價與遊戲幣行情可以自行選擇是否下載，不會自動覆蓋你的數字。<div class="tb" style="padding:6px 0 0"><button type="button" data-sh="d"${SHD?'':' disabled'}>下載雲端數據</button></div>${SHM?`<span>${SHM}</span>`:''}</div>`};
 // GitHub 網頁版的雲端數據：讀取 market.json；管理者匯出 market.json 後上傳到 GitHub
 async function ghDown(){const u=(st.cu||'market.json').trim()||'market.json';SHM='下載中…';draw();
  try{const r=await fetch(u+(u.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)throw r.status;const o=await r.json();if(!o||typeof o!='object'||(!o.p&&!o.cx))throw 'f';shApply(o);save();const t=o.at?new Date(Number(o.at)).toLocaleString('zh-TW',{hour12:false}):'';SHM='已下載雲端數據'+(t?`（雲端更新時間：${t}）`:'')+'。'}
@@ -939,7 +939,7 @@ const sec=document.getElementById('sim');
 sec.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.a)set(D.items[d.a],{q:tn(D.items[d.a]).q+1});else if(d.d)set(D.items[d.d],{q:0});else if(d.t){tab=d.t;nav();document.getElementById('here').textContent=MV.sim.name();try{history.pushState(null,'','#sim-'+tab)}catch{}}
  else if(d.g=='a'){const q=$('q').value.trim().toLowerCase();T.filter(x=>inV(x)&&(!q||(x.n+(x.kn||'')).toLowerCase().includes(q))).forEach(x=>{if(!tn(x).q)set(x,{q:1})})}else if(d.g=='x')st.t={};
- else if(d.sh){if(d.sh=='u')shUp();else if(d.sh=='g')ghDown();else if(d.sh=='m')mkExp();else shDown();return}
+ else if(d.sh){if(d.sh=='g')ghDown();else if(d.sh=='m')mkExp();else shDown();return}
  else if(d.io1){if(d.io1=='o')expJson();else{const f=sec.querySelector('[data-imp]');if(f){f.value='';f.click()}}return}
 
  else if(d.mt)st.mt=d.mt;
