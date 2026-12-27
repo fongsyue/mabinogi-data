@@ -218,44 +218,44 @@ footer{margin-top:30px;background:var(--soft);padding:22px 0;font-size:14px;colo
 #gear .gi.gk{filter:brightness(0);border-color:transparent}:root[data-theme=dark] #gear .gi.gk{filter:brightness(0) invert(1)}
 
 /* 背包查詢 */
-#bag .bgf{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:0 0 12px}
-#bag .bgf label{display:grid;gap:4px;font-size:14px;color:var(--sub)}
-#bag .bgf label.ck{display:flex;align-items:center;gap:6px;min-height:42px;color:var(--ink)}
-#bag .bgf label.ck input{width:20px;height:20px}
-#bag .bgf input[type=search],#bag .bgf select{min-height:42px;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:6px 10px}
-#bag .bgf input[type=search]{width:min(320px,100%)}
-#bag .bgh{margin:22px 0 8px;font-size:18px}
-#bag .bgw{overflow-x:auto}
-#bag .bgtb{width:100%;border-collapse:collapse;font-size:14px}
-#bag .bgtb th,#bag .bgtb td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
-#bag .bgtb thead th{font-size:13px;color:var(--sub);white-space:nowrap;border-bottom:1.5px solid var(--line)}
-#bag .bgtb tbody th{min-width:170px}
-#bag .bgtb tbody th b{font-weight:700}
-#bag .bgtb small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
-#bag .bgtb td:nth-child(2),#bag .bgtb td:nth-child(3){white-space:nowrap}
-#bag .bgb{min-width:240px;line-height:1.6}
-#bag .bgtb td[data-l=收集]{min-width:130px}
-#bag .bgt{display:inline-block;margin-left:6px;padding:1px 7px;font-size:11px;border-radius:999px;border:1px solid var(--acc2,var(--acc2,#2d7d75));color:var(--ink);vertical-align:2px}
-#bag .bgk{border-style:dashed;color:var(--sub)}
-#bag .bgs th b{color:var(--pre)}
+:is(#bag,#farm) .bgf{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:0 0 12px}
+:is(#bag,#farm) .bgf label{display:grid;gap:4px;font-size:14px;color:var(--sub)}
+:is(#bag,#farm) .bgf label.ck{display:flex;align-items:center;gap:6px;min-height:42px;color:var(--ink)}
+:is(#bag,#farm) .bgf label.ck input{width:20px;height:20px}
+:is(#bag,#farm) .bgf input[type=search],:is(#bag,#farm) .bgf select{min-height:42px;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:6px 10px}
+:is(#bag,#farm) .bgf input[type=search]{width:min(320px,100%)}
+:is(#bag,#farm) .bgh{margin:22px 0 8px;font-size:18px}
+:is(#bag,#farm) .bgw{overflow-x:auto}
+:is(#bag,#farm) .bgtb{width:100%;border-collapse:collapse;font-size:14px}
+:is(#bag,#farm) .bgtb th,:is(#bag,#farm) .bgtb td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+:is(#bag,#farm) .bgtb thead th{font-size:13px;color:var(--sub);white-space:nowrap;border-bottom:1.5px solid var(--line)}
+:is(#bag,#farm) .bgtb tbody th{min-width:170px}
+:is(#bag,#farm) .bgtb tbody th b{font-weight:700}
+:is(#bag,#farm) .bgtb small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
+:is(#bag,#farm) .bgtb td:nth-child(2),:is(#bag,#farm) .bgtb td:nth-child(3){white-space:nowrap}
+:is(#bag,#farm) .bgb{min-width:240px;line-height:1.6}
+:is(#bag,#farm) .bgtb td[data-l=收集]{min-width:130px}
+:is(#bag,#farm) .bgt{display:inline-block;margin-left:6px;padding:1px 7px;font-size:11px;border-radius:999px;border:1px solid var(--acc2,var(--acc2,#2d7d75));color:var(--ink);vertical-align:2px}
+:is(#bag,#farm) .bgk{border-style:dashed;color:var(--sub)}
+:is(#bag,#farm) .bgs th b{color:var(--pre)}
 @media(max-width:760px){
- #bag .bgtb thead{display:none}
- #bag .bgtb,#bag .bgtb tbody,#bag .bgtb tr,#bag .bgtb th,#bag .bgtb td{display:block;width:100%}
- #bag .bgtb tr{border:1.5px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px 4px;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
- #bag .bgtb tr>th,#bag .bgtb tr>.bgb,#bag .bgtb tr>td[data-l=收集],#bag .bgtb tr>td:last-child{grid-column:1/-1}
- #bag .bgtb td[data-l=收集]{min-width:0}
- #bag .bgtb th,#bag .bgtb td{border:0;padding:5px 10px}
- #bag .bgtb td::before{content:attr(data-l);display:block;font-size:12px;color:var(--sub)}
- #bag .bgtb td:nth-child(2),#bag .bgtb td:nth-child(3){white-space:normal}
- #bag .bgb{min-width:0}
+ :is(#bag,#farm) .bgtb thead{display:none}
+ :is(#bag,#farm) .bgtb,:is(#bag,#farm) .bgtb tbody,:is(#bag,#farm) .bgtb tr,:is(#bag,#farm) .bgtb th,:is(#bag,#farm) .bgtb td{display:block;width:100%}
+ :is(#bag,#farm) .bgtb tr{border:1.5px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px 4px;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
+ :is(#bag,#farm) .bgtb tr>th,:is(#bag,#farm) .bgtb tr>.bgb,:is(#bag,#farm) .bgtb tr>td[data-l=收集],:is(#bag,#farm) .bgtb tr>td:last-child{grid-column:1/-1}
+ :is(#bag,#farm) .bgtb td[data-l=收集]{min-width:0}
+ :is(#bag,#farm) .bgtb th,:is(#bag,#farm) .bgtb td{border:0;padding:5px 10px}
+ :is(#bag,#farm) .bgtb td::before{content:attr(data-l);display:block;font-size:12px;color:var(--sub)}
+ :is(#bag,#farm) .bgtb td:nth-child(2),:is(#bag,#farm) .bgtb td:nth-child(3){white-space:normal}
+ :is(#bag,#farm) .bgb{min-width:0}
 }
 
-#bag .bgr{display:flex;gap:10px;align-items:flex-start;cursor:help}
-#bag .bgr:focus-visible{outline:2px solid var(--pre);outline-offset:2px;border-radius:6px}
-#bag .bgi{flex:none;width:40px;height:40px;border-radius:6px;background:url(bagicons.webp) 0 0/640px auto no-repeat;background-color:#1a2333;border:1px solid var(--line)}
-#bag .bgn{display:grid;place-items:center;background:var(--soft)}
-#bag .bgn .ddsv{width:26px;height:26px}
-#bag .bgtb tbody th{min-width:220px}
+:is(#bag,#farm) .bgr{display:flex;gap:10px;align-items:flex-start;cursor:help}
+:is(#bag,#farm) .bgr:focus-visible{outline:2px solid var(--pre);outline-offset:2px;border-radius:6px}
+:is(#bag,#farm) .bgi{flex:none;width:40px;height:40px;border-radius:6px;background:url(bagicons.webp) 0 0/640px auto no-repeat;background-color:#1a2333;border:1px solid var(--line)}
+:is(#bag,#farm) .bgn{display:grid;place-items:center;background:var(--soft)}
+:is(#bag,#farm) .bgn .ddsv{width:26px;height:26px}
+:is(#bag,#farm) .bgtb tbody th{min-width:220px}
 :is(#erg,#derg){& h2{font-size:clamp(24px,3vw,32px);padding:24px 0 12px}& h3{font-size:20px;margin:24px 0 10px}& h4{font-size:16px;margin:0 0 6px;color:var(--pre)}& .mu{color:var(--sub);font-size:14px}
 & .et{overflow-x:auto;margin-bottom:12px}& table{width:100%;border-collapse:collapse}& :is(th,td){padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top;font-size:15px;line-height:1.5}& thead th{color:var(--sub);font-size:14px;font-weight:400;white-space:nowrap}& tbody th{white-space:nowrap;font-weight:500}& tr.on{background:var(--soft)}& td.it{color:var(--pre)}
 & .eg{display:flex;gap:8px;margin:0 0 12px}& .eg button{min-height:44px;min-width:72px;border:1.5px solid var(--line);border-radius:8px;background:none;font-size:16px;font-weight:700}& .eg [aria-pressed=true]{background:var(--acc,#0d6b62);border-color:var(--acc,#0d6b62);color:#fff}
@@ -268,7 +268,7 @@ footer{margin-top:30px;background:var(--soft);padding:22px 0;font-size:14px;colo
 @media(max-width:560px){#derg .df{grid-template-columns:minmax(0,1fr)}}
 
 #erg .wsel,#derg .wsel{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--sub);margin:0 0 16px}#erg .wsel select,#derg .wsel select{min-height:46px;min-width:220px;font-size:16px;padding:6px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:#111}
-.grp:is([data-v=erg],[data-v=derg],[data-v=dmg],[data-v=ogh],[data-v=make],[data-v=eq],[data-v=gear],[data-v=drop],[data-v=ench],[data-v=edg],[data-v=bag],[data-v=sim],[data-v=song])::after{content:none!important}.grp:is([data-v=erg],[data-v=derg],[data-v=dmg],[data-v=ogh],[data-v=make],[data-v=eq],[data-v=gear],[data-v=drop],[data-v=ench],[data-v=edg],[data-v=bag],[data-v=sim],[data-v=song])[aria-expanded=true]{background:var(--pick);color:#143a36;border-color:var(--pick)}
+.grp:is([data-v=erg],[data-v=derg],[data-v=dmg],[data-v=ogh],[data-v=make],[data-v=eq],[data-v=gear],[data-v=drop],[data-v=ench],[data-v=edg],[data-v=bag],[data-v=farm],[data-v=sim],[data-v=song])::after{content:none!important}.grp:is([data-v=erg],[data-v=derg],[data-v=dmg],[data-v=ogh],[data-v=make],[data-v=eq],[data-v=gear],[data-v=drop],[data-v=ench],[data-v=edg],[data-v=bag],[data-v=farm],[data-v=sim],[data-v=song])[aria-expanded=true]{background:var(--pick);color:#143a36;border-color:var(--pick)}
 .mdd{display:flex;align-items:center;gap:10px;margin:0 0 16px;flex-wrap:wrap}.ddl{font-size:15px;color:var(--sub)}.ddw{position:relative}
 .ddb{display:flex;align-items:center;gap:10px;min-height:48px;min-width:240px;padding:4px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:#111;font-size:16px;text-align:start}.ddb span{flex:1}.ddb i{font-style:normal;color:#555}.ddb .ic{flex:none}
 .ddm{position:absolute;z-index:40;top:calc(100% + 4px);left:0;min-width:100%;max-height:min(60vh,420px);overflow-y:auto;margin:0;padding:4px;list-style:none;background:#fff;color:#111;border:1.5px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0003}
@@ -344,7 +344,8 @@ aside p{margin:12px 10px 4px;font-size:13px;color:#b4d9d1}aside em{display:block
 <h3><button type="button" class="grp" data-v="gear" aria-controls="k-parts" aria-expanded="false">祕法裝備指南</button></h3><div id="k-parts" hidden role="group" aria-label="祕法裝備指南：祕法"></div>
 <h3><button type="button" class="grp" data-v="ogh" aria-controls="o-parts" aria-expanded="false">祕法覺醒系統</button></h3><div id="o-parts" hidden role="group" aria-label="祕法覺醒系統：祕法"></div>
 <h3><button type="button" class="grp" data-v="dmg" aria-controls="c-parts" aria-expanded="false">祕法傷害計算機<small class="gref">（僅供參考）</small></button></h3><div id="c-parts" hidden role="group" aria-label="祕法傷害計算機：祕法"></div>
-<h3><button type="button" class="grp" data-v="bag" aria-controls="bg-parts" aria-expanded="false">背包查詢</button></h3><div id="bg-parts" hidden role="group" aria-label="背包查詢"></div></aside>
+<h3><button type="button" class="grp" data-v="bag" aria-controls="bg-parts" aria-expanded="false">背包查詢</button></h3><div id="bg-parts" hidden role="group" aria-label="背包查詢"></div>
+</aside>
 <main>
 <section id="ench"><div class="w"><h2 id="sum" aria-live="polite">資料載入中…</h2><div id="edd" class="eddr"></div><div id="subs" role="group" aria-label="細分類型"></div>
 <div class="flt">
@@ -565,6 +566,7 @@ aside p{margin:12px 10px 4px;font-size:13px;color:#b4d9d1}aside em{display:block
 <div id="bg-out" aria-live="polite"><p class="mu">資料載入中…</p></div></div>
 <footer><div class="w"><p>娃娃背包的召喚能力、背包空間與收集類別，取自韓服官方〈마비노기 아카이빙 센터：가방 가이드〉，G28 時期娃娃背包取自韓服官方公告「運命之風娃娃背包禮物箱子」（2026/7/2～9/9）。台服名稱依台服道具資料（Mabinogi奇幻世界、Mabinogi I/O）與 Mabinogi World Wiki 核對；台服尚未推出或查不到名稱的，以「暫譯」標示，並附上韓服原名。娃娃背包的召喚能力在台服可能與韓服不同，請以遊戲內說明為準。</p></div></footer>
 </section>
+
 <section id="ogh" hidden><div class="w"><h2 id="o-sum">祕法覺醒系統</h2><div id="o-dd"></div><div id="o-out"><p class="mu">資料載入中…</p></div></div>
 <footer><div class="w"><p>歐甘文字、效果、組合與花費取自台服用戶端資料（<a href="https://prilus.gitlab.io/ogham">Prilus</a>）與<a href="https://mabinogi-event.beanfun.com/EventAD/EventAD?EventADID=20493">台服官方更新說明</a>。重置時每種效果、每個等級機率相同，同一顆不會出現重複效果。第 13、14 號文字採用戶端名稱「蓋塔爾、恩蓋達爾」，官方活動頁寫成「恩蓋達爾、斯特拉夫」。標示「（韓服）」的組合取自韓服 RE:ACTION 2 次更新（<a href="https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893714">2026/8/13 公告</a>）後的用戶端資料，名稱是暫譯。其餘 20 種組合韓服與台服數值相同。</p></div></footer>
 </section>
@@ -946,7 +948,7 @@ function out(){const{P,L}=calc();
  :`<ol class="rd">${crafts.map(c=>`<li>${MV.ic(c.y,40)}<div><span class="tp" data-tip="${esc(c.n)}" tabindex="0" aria-describedby="tip">${esc(c.n)}</span> ×${fmt(c.g)}<p>${esc(c.s)}：${c.m.map(a=>`<span><span class="tp" data-tip="${esc(D.mats[a[0]])}" tabindex="0" aria-describedby="tip">${esc(D.mats[a[0]])}</span> ×${fmt(a[1])}</span>`).join('、')}</p></div><b>做 ${fmt(c.k)} 次</b></li>`).join('')}</ol>`}`}
 const tb=()=>TB.find(t=>t[0]==tab);
 // 重畫後把焦點放回原本的欄位
-function draw(){if(!D)return;const f=document.activeElement&&document.activeElement.dataset.f;$('tabs').innerHTML=TB.map(t=>`<button type="button" data-t="${t[0]}" data-f="t${t[0]}" aria-pressed="${t[0]==tab}">${t[1]}</button>`).join('');$('sum').textContent='材料計算模擬器：'+tb()[1];pickList();out();save();if(f){const e=document.querySelector(`#sim [data-f="${f}"]`);if(e)e.focus({preventScroll:true})}}
+function draw(){if(!D)return;const ae=document.activeElement,f=ae&&ae.dataset.f,FS='input,select,button,[tabindex="0"],summary',ix=!f&&ae&&sec.contains(ae)?[...sec.querySelectorAll(FS)].indexOf(ae):-1;$('tabs').innerHTML=TB.map(t=>`<button type="button" data-t="${t[0]}" data-f="t${t[0]}" aria-pressed="${t[0]==tab}">${t[1]}</button>`).join('');$('sum').textContent='材料計算模擬器：'+tb()[1];pickList();out();save();if(f){const e=document.querySelector(`#sim [data-f="${f}"]`);if(e)e.focus({preventScroll:true})}else if(ix>=0){const e=sec.querySelectorAll(FS)[ix];if(e)e.focus({preventScroll:true})}}
 const set=(x,o)=>{st.t[x.n]={...st.t[x.n],...o};if(!num(st.t[x.n].q))delete st.t[x.n]};
 $('q').oninput=()=>pickList();$('v').onchange=e=>{sr=e.target.value;draw()};
 const sec=document.getElementById('sim');
@@ -965,6 +967,8 @@ sec.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
  else return;draw()});
 sec.addEventListener('change',e=>{const t=e.target,d=t.dataset;if('cu'in d){st.cu=t.value.trim();save();return}if('imp'in d){if(t.files&&t.files[0])impJson(t.files[0]);return}if(d.q)set(D.items[d.q],{q:num(t.value,0,999)});else if(d.n)set(D.items[d.n],{n:num(t.value,1,9999)});else if(d.m)st.m[D.mats[d.m]]=t.value;else if(d.s)st.s[D.mats[d.s]]=num(t.value);else if(d.p)st.p[D.mats[d.p]]=num(t.value,0,1e12);else if('r'in d)st.r=+t.value;else if(d.op)st.p[ORB[d.op]]=num(t.value,0,1e12);else if(d.os)st.s[ORB[d.os]]=num(t.value);else if('ob'in d)st.ob=num(t.value,0,1e9);else if(d.cx){const v=Number(t.value);st.cx[d.cx]=v>0?v:(d.cx=='a'||d.cx=='r'?0:st.cx[d.cx])}else if('cxc'in d)st.cx.c=t.value;else if('cxv'in d){const v=Number(t.value),k=st.cx.c||'t';if(k=='t')st.cx.r=v>0?v:0,delete st.cx.v.t;else if(v>0)st.cx.v[k]=v;else delete st.cx.v[k]}else if(d.fl)st.f[d.fl]=t.checked?1:0;else return;setTimeout(draw)});
 sec.addEventListener('focusout',()=>{if(SHP)setTimeout(()=>{if(SHP&&!shBusy()){SHP=0;draw()}},50)});
+sec.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches('input[type=number]'))setTimeout(()=>{try{t.select()}catch{}})});
+sec.addEventListener('keydown',e=>{const t=e.target;if(e.key!='Enter'||!t.matches||!t.matches('input[data-p],input[data-s],input[data-op],input[data-os]'))return;e.preventDefault();const k=t.matches('[data-p],[data-op]')?'input[data-p],input[data-op]':'input[data-s],input[data-os]',L=[...sec.querySelectorAll(k)],nx=L[L.indexOf(t)+1],nf=nx&&nx.dataset.f;t.blur();setTimeout(()=>{const e2=nf&&sec.querySelector(`[data-f="${nf}"]`);if(e2)e2.focus()},30)});
 sec.addEventListener('input',e=>{if('fq'in e.target.dataset){fq=e.target.value;out()}});
 const nav=()=>{document.getElementById('s-parts').innerHTML=TB.map(v=>`<button type="button" data-p="${v[0]}" aria-pressed="${MV.v=='sim'&&v[0]==tab}"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${v[2]}"/></svg><span>${v[1]}</span></button>`).join('')};
 const go=h=>{const k=h.slice(4);if(V.some(v=>v[0]==k)){sr=k;$('v').value=k;tab='m'}else if(TB.some(t=>t[0]==k))tab=k;nav();$('sum').textContent='材料計算模擬器：'+tb()[1];draw()};
@@ -1031,7 +1035,7 @@ function mat(n,t){const Q=MV.D;if(Q&&!MI)MI=new Map(Q.mats.map((m,i)=>[m,i]));co
  return `<header><strong>${esc(n)}</strong></header><div class="cl">`+box('道具說明',(t.d?`<p>${br(t.d)}</p>`:ln('沒有說明','gy'))+(t.t?ln(t.t.map(x=>`<span>#${esc(x)}</span>`).join(' '),'de'):''))+'</div><div class="cl">'+box('取得方式',src?ln(esc(src)):'')+
  box('製作方法',s.map(r=>ln(`${esc(r[0])} 等級 ${MV.LV[r[1]]}${r[3]>1?`，一次 ${r[3]} 個`:''}`,'bl')+ln('- '+[...r[2],...(r[5]||[])].map(m=>`${esc(Q.mats[m[0]])} ×${m[1]}`).join('、'),'lg su')).join(''))+
  (t.b||t.k?`<footer>${t.b?ln((t.b[0]?`商店購買價：${t.b[0]}<br>`:'')+(t.b[1]?`商店販售價：${t.b[1]}`:''),'de'):''}${t.k?ln('韓服道具，名稱與說明為暫譯','gy'):''}</footer>`:'')+'</div>'}
-function html(el){if(el.dataset.bag!=null)return MV.bagTip?MV.bagTip(+el.dataset.bag):'';if(el.dataset.en){const x=MV.E&&MV.E[el.dataset.en];return x?enc(x):''}const k=el.dataset.tip;if(!D)return '';const n=/^\d+$/.test(k)?null:k,id=n?D.n[n]:k,t=D.t[id];if(!t)return '';if(t.z)return mat(k,t);
+function html(el){if(el.dataset.bag!=null)return MV.bagTip?MV.bagTip(+el.dataset.bag):'';if(el.dataset.farm!=null)return MV.farmTip?MV.farmTip(+el.dataset.farm):'';if(el.dataset.en){const x=MV.E&&MV.E[el.dataset.en];return x?enc(x):''}const k=el.dataset.tip;if(!D)return '';const n=/^\d+$/.test(k)?null:k,id=n?D.n[n]:k,t=D.t[id];if(!t)return '';if(t.z)return mat(k,t);
  const e=MV.D&&(MV.byId||(MV.byId=new Map(MV.D.items.map(x=>[String(x.i),x])))).get(String(id)),nm=e?e.n:n.replace(/^.*?(設計圖|樣本) - /,'');
  return body(nm,t,{up:n&&nm!=n})}
 // 裝備說明本體；o：模擬器傳入的素質、賦予內容
@@ -1048,9 +1052,9 @@ function body(nm,t,o={}){
 function at(x,y){const w=B.offsetWidth,h=B.offsetHeight,W=document.documentElement.clientWidth,H=innerHeight;let l=x+18,t=y+18;if(l+w>W-8)l=x-w-14;if(l<8)l=Math.max(8,Math.min(W-w-8,x-w/2));if(t+h>H-8)t=H-h-8;B.style.left=l+'px';B.style.top=Math.max(8,t)+'px'}
 function show(el,x,y,m){if(cur!==el){const h=html(el);if(!h)return hide();B.innerHTML=h;B.scrollTop=0}cur=el;by=m;B.classList.toggle('tc',m=='t');B.hidden=false;B.classList.remove('wd');if(B.scrollHeight>innerHeight-16&&innerWidth>700)B.classList.add('wd');at(x,y)}
 function hide(){cur=null;B.hidden=true}
-const of=e=>e.target.closest&&e.target.closest('[data-tip],[data-en],[data-bag]');
+const of=e=>e.target.closest&&e.target.closest('[data-tip],[data-en],[data-bag],[data-farm]');
 document.addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const el=of(e);if(el)show(el,e.clientX,e.clientY,'m');else if(cur&&by=='m')hide()});
-document.addEventListener('focusin',e=>{const q=e.target,el=of(e)||(q.matches('summary,button')?q.querySelector('[data-tip],[data-en],[data-bag]'):null);if(el&&q.matches(':focus-visible')){const r=el.getBoundingClientRect();show(el,r.left,r.bottom-10,'k')}});
+document.addEventListener('focusin',e=>{const q=e.target,el=of(e)||(q.matches('summary,button')?q.querySelector('[data-tip],[data-en],[data-bag],[data-farm]'):null);if(el&&q.matches(':focus-visible')){const r=el.getBoundingClientRect();show(el,r.left,r.bottom-10,'k')}});
 document.addEventListener('focusout',()=>{if(by=='k')hide()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&cur)hide()});
 let pt='';document.addEventListener('pointerdown',e=>{pt=e.pointerType});
@@ -1782,6 +1786,7 @@ MV.bagTip=i=>{const b=D&&D[i];if(!b)return '';const d=isD(b.t),desc=b.d?b.d.repl
  '</div><div class="cl">'+box('取得方式',(b.src?ln(esc(b.src)):'')+(b.ev||[]).map(e=>ln(esc(e[1])+`<i>（${esc(e[0])}～）</i>`)).join(''))+(b.note||b.tr?`<footer>${b.note?ln(esc(b.note),'de'):''}${b.tr?ln('交易：'+esc(b.tr),'gy'):''}</footer>`:'')+(b.tw?'':`<footer>${ln('韓服道具，名稱為暫譯','gy')}</footer>`)+'</div>'};
 MV.bag={go,nav,load,name:()=>'背包查詢・'+(CT.find(c=>c[0]==st.t)||CT[0])[1],hash:()=>'bag-'+st.t};
 }
+
 MV.route();MV.arcLoad().then(()=>{['gear','song','dmg','ogh'].forEach(k=>MV[k].nav());document.getElementById('here').textContent=MV[MV.v].name()});
 {const O=['ench','make','drop'],f=MV.v=='erg'||MV.v=='derg'||MV.v=='gear'||MV.v=='song'||MV.v=='dmg'||MV.v=='ogh'||MV.v=='eq'||MV.v=='sim'||MV.v=='esim'||MV.v=='rec'?'make':MV.v;MV[f].load().finally(()=>{MV.tipLoad();O.filter(o=>o!=f).forEach(o=>MV[o].load())})}
 </script></body></html>
