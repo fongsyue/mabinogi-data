@@ -113,6 +113,18 @@ footer{margin-top:30px;background:var(--soft);padding:22px 0;font-size:14px;colo
 .tipx{background:#000;color:#fff;border:1px solid #6d6d6d;border-radius:4px;padding:12px;font-size:14px;line-height:1.5;display:grid;gap:13px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 
 :is(#tip,.tipx) .sdl{position:relative;margin-left:4px;padding-inline-start:44px}.sdl::before{content:'';position:absolute;left:0;top:-10px;height:calc(50% + 10px);width:38px;border-left:1.5px dashed currentColor;border-bottom:1.5px dashed currentColor;opacity:.85}
+
+/* 技能資訊視窗（覺醒終結技）：藍色背景 */
+#tip.sk{width:min(360px,calc(100vw - 16px));padding:0;gap:0;background:linear-gradient(#2a4f86,#183766 55%,#10294f);border:1px solid #8fb4e8;border-radius:6px;box-shadow:0 6px 18px #0009}
+#tip.sk .skh{display:flex;align-items:center;gap:6px;padding:5px 10px;background:linear-gradient(#5b86c4,#36609c);border-bottom:1px solid #9cc0f0;font-weight:700;color:#fff;font-size:13px}
+#tip.sk .skb{padding:10px 12px 12px;display:grid;gap:10px}
+#tip.sk .skt{text-align:center;font-size:17px;font-weight:700;color:#fff}
+#tip.sk .skt small{display:block;font-size:12px;font-weight:400;color:#bcd3f3}
+#tip.sk .ski{justify-self:center;padding:3px;border-radius:6px;background:#0d1f3d;border:1px solid #9cc0f0;line-height:0}
+#tip.sk .skd{background:#0d214280;border:1px solid #5d84bd;border-radius:4px;padding:10px;text-align:center;line-height:1.7;color:#e8f1ff}
+#tip.sk .skd b{color:#ffe28a;font-weight:700}
+#tip.sk .skr{background:#0d214280;border:1px solid #5d84bd;border-radius:4px;padding:8px 10px;font-size:12px;color:#cfe0f7}
+#tip.sk .skr h5{margin:0 0 4px;font-size:13px;color:#fff}
 .mc{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:2px solid var(--pre);padding:12px 0 10px;margin-bottom:4px}
 .mh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}:is(#rec,#esim) .mh h3.mk{font-size:22px;margin:0;margin-inline-end:auto}.mh label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);white-space:nowrap}
 .mc :is(select,input[type=number]){font-size:16px;min-height:40px;width:auto;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:4px 10px}.mc button{min-height:40px;border:1.5px solid var(--pre);border-radius:8px;background:none;color:var(--pre);padding:4px 14px;font-weight:500}
@@ -204,6 +216,11 @@ footer{margin-top:30px;background:var(--soft);padding:22px 0;font-size:14px;colo
 #ogh .aic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:6px;background:hsl(var(--h,210) 45% 38%);color:#fff;font-style:normal;font-size:14px;font-weight:700;line-height:1}#ogh .aic.e{background:none;border:1.5px dashed var(--line)}
 @media(max-width:560px){#ogh .ef .odd{grid-column:1/-1}}
 #ogh .aic.sk{background:url(skicons.webp) 0 0/260px 156px no-repeat;border-radius:5px}
+
+#dmg .fnc{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);cursor:help}
+#dmg .fnc:hover,#dmg .fnc:focus-visible{border-color:#5b86c4;outline:none;background:color-mix(in srgb,#2a4f86 18%,var(--soft))}
+#dmg .fnc.on{border-color:var(--acc)}#dmg .fnc span{display:grid;gap:2px}#dmg .fnc small{display:flex;align-items:center;gap:4px;color:var(--sub);font-size:12px}
+#dmg .fnr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 4px}#dmg .fnl{font-weight:700}#dmg .fnc{max-width:360px}
 #gear{& h2{font-size:clamp(24px,3vw,32px);padding:24px 0 12px}& h3{font-size:21px;margin:26px 0 10px}& h4{font-size:17px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}& h4 em.kr{background:#dcefff;color:#0b3b66}& h4 em{font-style:normal;font-size:13px;font-weight:700;background:#ffe17a;color:#123;border-radius:6px;padding:1px 8px}
 & footer{border-top:1.5px solid var(--line);margin-top:30px;padding:14px 0 30px;font-size:14px;color:var(--sub)}& footer p{margin:0 0 8px}& footer a{color:var(--pre)}& .mu{color:var(--sub)}
 & .kn{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:6px;background:var(--bg,#fff);padding:8px 0;border-bottom:1.5px solid var(--line)}& .kn a{border:1.5px solid var(--line);border-radius:999px;padding:4px 14px;min-height:36px;display:inline-flex;align-items:center;color:var(--pre);text-decoration:none;font-size:15px}& .kn a:hover{border-color:var(--pre)}
@@ -340,7 +357,7 @@ aside p{margin:12px 10px 4px;font-size:13px;color:#b4d9d1}aside em{display:block
 <h2 class="tt1">魔力賦予</h2>
 <h3><button type="button" class="grp" data-v="ench" aria-controls="parts" aria-expanded="true">魔力賦予查詢</button></h3><div id="parts" role="group" aria-label="魔力賦予查詢"></div>
 <h3><button type="button" class="grp" data-v="edg" aria-controls="dg-parts" aria-expanded="false">副本賦予查詢</button></h3><div id="dg-parts" hidden role="group" aria-label="副本賦予查詢"></div>
-<h3><button type="button" class="grp" data-v="esim" aria-controls="x-parts" aria-expanded="false">魔力賦予模擬器</button></h3><div id="x-parts" hidden role="group" aria-label="賦予模擬器：裝備種類"></div>
+<h3><button type="button" class="grp" data-v="esim" aria-controls="x-parts" aria-expanded="false">魔力賦予／改造模擬器</button></h3><div id="x-parts" hidden role="group" aria-label="賦予模擬器：裝備種類"></div>
 <h3><button type="button" class="grp" data-v="rec" aria-controls="r-parts" aria-expanded="false">魔力賦予推薦</button></h3><div id="r-parts" hidden role="group" aria-label="賦予推薦：目標能力"></div>
 <h2 class="tt1">裝備</h2>
 <h3><button type="button" class="grp" data-v="eq" aria-controls="q-parts" aria-expanded="false">裝備查詢</button></h3><div id="q-parts" hidden role="group" aria-label="裝備查詢：部位"></div>
@@ -503,7 +520,7 @@ aside p{margin:12px 10px 4px;font-size:13px;color:#b4d9d1}aside em{display:block
 </style>
 <div class="w">
 <section class="mc" id="x-mc" aria-label="音樂計算機" hidden></section>
-<h2 id="x-sum" aria-live="polite">魔力賦予模擬器</h2>
+<h2 id="x-sum" aria-live="polite">魔力賦予／改造模擬器</h2>
 <div class="fl"><label>找裝備<input id="x-q" type="search" placeholder="例：靈魂解放者、暮光、頭盔" autocomplete="off"></label><label>裝備種類<select id="x-c"></select></label><label>系列<select id="x-z"></select></label></div>
 <div id="x-pk" role="group" aria-label="選擇裝備"><p>資料載入中…</p></div>
 <div class="xg" id="x-m" hidden>
@@ -574,7 +591,7 @@ aside p{margin:12px 10px 4px;font-size:13px;color:#b4d9d1}aside em{display:block
 <section id="song" hidden><div class="w"><h2 id="g-sum" class="vh">音樂模擬器</h2><div id="g-mc" class="mc"></div></div>
 <footer><div class="w"><p>公式與加成選項參考 <a href="https://eldisa.github.io/mabinogi-tools/#/music-calculator">eldisa 瑪奇小工具</a>，稱號與農場模型取自 <a href="https://prilus.gitlab.io/title">Prilus</a> 的台服資料。面板請填「沒有音樂增益時」的數值；速度類與暴擊率直接相加。標示「隨機，最高」的農場模型請對照自己的數值。條件與「賦予推薦、賦予模擬器」的音樂計算機共用，魔力賦予設定只用在這一頁，只列出有音樂技能效果的賦予。</p></div></footer>
 </section>
-<section id="dmg" hidden><div class="w"><h2 id="c-sum">祕法技能傷害計算機</h2><div id="c-dd"></div><p class="ref">※ 計算結果僅供參考，實際傷害以遊戲內為準。</p><div id="c-out" class="dr" aria-live="polite"><p class="mu">資料載入中…</p></div><div id="c-form"></div></div>
+<section id="dmg" hidden><div class="w"><h2 id="c-sum">祕法技能傷害計算機</h2><div id="c-dd"></div><div id="c-fin"></div><p class="ref">※ 計算結果僅供參考，實際傷害以遊戲內為準。</p><div id="c-out" class="dr" aria-live="polite"><p class="mu">資料載入中…</p></div><div id="c-form"></div></div>
 <footer><div class="w"><p>技能係數取自台服遊戲說明的最高等級（<a href="https://prilus.gitlab.io/multiclass">Prilus</a>），遺物與歐甘數值同一來源。結果是依說明文字推算的理論值，不是實測：官方沒有公布各項增傷是相加還是相乘，這裡把同一條係數的加成相加（技能倍率、遺物、歐甘），再乘上「額外傷害」「最終傷害」「暴擊」。</p><p>遺物上限低於 100% 的（龍焰、暗雷連結等）視為乘算，其他視為加在技能倍率上。水炮、火焰噴射的 5 集氣以 5 倍計，水炮再乘 1.25。面板數值請填角色視窗看到的數字，已經包含的加成不要重複填。</p><p>第二稱號取自台服資料（<a href="https://prilus.gitlab.io/title">Prilus</a>），只收錄有祕法專屬效果的稱號；旋律人偶師與狂怒鬥士取自日服資料（<a href="https://mabinogi.nexon.co.jp/shop/random.asp">日服官網</a>）。力量、智力、敏捷、範圍、距離與冷卻時間沒有換算成傷害。歐哈德的治癒效果 +20% 以恢復量乘算，若身上已有其他治癒效果，實際增加會少一些。</p><p>標示「（韓服）」的覺醒技能與歐甘組合取自韓服 RE:ACTION 2 次更新（<a href="https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893714">2026/8/13 公告</a>）後的最新用戶端資料，名稱是暫譯。祕法覺醒每級提供祕法技能額外傷害 +0.1%，1 級沒有加成；覺醒給的攻擊力請包含在面板內。</p><p>箭系組合魔法「玩家整理公式」為你提供的版本；「現行遊戲說明」依目前台服技能說明（魔法攻擊力 × 21～30%、20～40%），細工每級最大 +0.1%、最小 +0.07%。</p></div></footer>
 </section>
 <section id="bag" hidden><div class="w"><h2 id="bg-sum">背包查詢</h2><div id="bg-dd" class="eddr"></div>
@@ -1130,7 +1147,7 @@ function mat(n,t){const Q=MV.D;if(Q&&!MI)MI=new Map(Q.mats.map((m,i)=>[m,i]));co
  return `<header><strong>${esc(n)}</strong></header><div class="cl">`+box('道具說明',(t.d?`<p>${br(t.d)}</p>`:ln('沒有說明','gy'))+(t.t?ln(t.t.map(x=>`<span>#${esc(x)}</span>`).join(' '),'de'):''))+'</div><div class="cl">'+box('取得方式',src?ln(esc(src)):'')+
  box('製作方法',s.map(r=>ln(`${esc(r[0])} 等級 ${MV.LV[r[1]]}${r[3]>1?`，一次 ${r[3]} 個`:''}`,'bl')+ln('- '+[...r[2],...(r[5]||[])].map(m=>`${esc(Q.mats[m[0]])} ×${m[1]}`).join('、'),'lg su')).join(''))+
  (t.b||t.k?`<footer>${t.b?ln((t.b[0]?`商店購買價：${t.b[0]}<br>`:'')+(t.b[1]?`商店販售價：${t.b[1]}`:''),'de'):''}${t.k?ln('韓服道具，名稱與說明為暫譯','gy'):''}</footer>`:'')+'</div>'}
-function html(el){if(el.dataset.bag!=null)return MV.bagTip?MV.bagTip(+el.dataset.bag):'';if(el.dataset.farm!=null)return MV.farmTip?MV.farmTip(+el.dataset.farm):'';if(el.dataset.en){const x=MV.E&&MV.E[el.dataset.en];return x?enc(x):''}const k=el.dataset.tip;if(!D)return '';const n=/^\d+$/.test(k)?null:k,id=n?D.n[n]:k,t=D.t[id];if(!t)return '';if(t.z)return mat(k,t);
+function html(el){if(el.dataset.fin!=null)return MV.finTip?MV.finTip(+el.dataset.fin):'';if(el.dataset.bag!=null)return MV.bagTip?MV.bagTip(+el.dataset.bag):'';if(el.dataset.farm!=null)return MV.farmTip?MV.farmTip(+el.dataset.farm):'';if(el.dataset.en){const x=MV.E&&MV.E[el.dataset.en];return x?enc(x):''}const k=el.dataset.tip;if(!D)return '';const n=/^\d+$/.test(k)?null:k,id=n?D.n[n]:k,t=D.t[id];if(!t)return '';if(t.z)return mat(k,t);
  const e=MV.D&&(MV.byId||(MV.byId=new Map(MV.D.items.map(x=>[String(x.i),x])))).get(String(id)),nm=e?e.n:n.replace(/^.*?(設計圖|樣本) - /,'');
  return body(nm,t,{up:n&&nm!=n})}
 // 裝備說明本體；o：模擬器傳入的素質、賦予內容
@@ -1145,11 +1162,11 @@ function body(nm,t,o={}){
  box('套裝效果',(t.s||[]).map(s=>ln(`• ${esc(s[0])} +${s[1]==s[2]?s[1]:s[1]+'~'+s[2]}`,'lg')+(s[3]?ln(br(s[3]),'gy su sdl'):'')).join(''))+
  `<footer>${t.d?`<p>${br(t.d)}</p>`:''}${t.b?ln((t.b[0]?`商店購買價：${t.b[0]}<br>`:'')+(t.b[1]?`商店販售價：${t.b[1]}`:''),'de'):''}${t.k?ln('韓服道具，名稱與說明為暫譯','gy'):''}</footer></div>`}
 function at(x,y){const w=B.offsetWidth,h=B.offsetHeight,W=document.documentElement.clientWidth,H=innerHeight;let l=x+18,t=y+18;if(l+w>W-8)l=x-w-14;if(l<8)l=Math.max(8,Math.min(W-w-8,x-w/2));if(t+h>H-8)t=H-h-8;B.style.left=l+'px';B.style.top=Math.max(8,t)+'px'}
-function show(el,x,y,m){if(cur!==el){const h=html(el);if(!h)return hide();B.innerHTML=h;B.scrollTop=0}cur=el;by=m;B.classList.toggle('tc',m=='t');B.hidden=false;B.classList.remove('wd');if(B.scrollHeight>innerHeight-16&&innerWidth>700)B.classList.add('wd');at(x,y)}
+function show(el,x,y,m){if(cur!==el){const h=html(el);if(!h)return hide();B.innerHTML=h;B.scrollTop=0}cur=el;by=m;B.classList.toggle('tc',m=='t');B.classList.toggle('sk',el.dataset.fin!=null);B.hidden=false;B.classList.remove('wd');if(B.scrollHeight>innerHeight-16&&innerWidth>700)B.classList.add('wd');at(x,y)}
 function hide(){cur=null;B.hidden=true}
-const of=e=>e.target.closest&&e.target.closest('[data-tip],[data-en],[data-bag],[data-farm]');
+const of=e=>e.target.closest&&e.target.closest('[data-tip],[data-en],[data-bag],[data-farm],[data-fin]');
 document.addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const el=of(e);if(el)show(el,e.clientX,e.clientY,'m');else if(cur&&by=='m')hide()});
-document.addEventListener('focusin',e=>{const q=e.target,el=of(e)||(q.matches('summary,button')?q.querySelector('[data-tip],[data-en],[data-bag],[data-farm]'):null);if(el&&q.matches(':focus-visible')){const r=el.getBoundingClientRect();show(el,r.left,r.bottom-10,'k')}});
+document.addEventListener('focusin',e=>{const q=e.target,el=of(e)||(q.matches('summary,button')?q.querySelector('[data-tip],[data-en],[data-bag],[data-farm],[data-fin]'):null);if(el&&q.matches(':focus-visible')){const r=el.getBoundingClientRect();show(el,r.left,r.bottom-10,'k')}});
 document.addEventListener('focusout',()=>{if(by=='k')hide()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&cur)hide()});
 let pt='';document.addEventListener('pointerdown',e=>{pt=e.pointerType});
@@ -1226,7 +1243,7 @@ const INS={1080048:25,40779:16,41072:10};
 // gear：目前的歌曲專用裝備 [部位, 名稱規則]；fit：依實際裝備改選項
 MV.music={cur:()=>st.s,repaint:id=>paint(id,1),songName:i=>SG[i].n,unit:()=>SG[st.s].u,song(i){if(i!=st.s){st.s=i;st.w=i==0?1:0;save();all(1)}},recRows:()=>ctx['r-mc']&&ctx['r-mc'].rows||null,value(i,en){const s=st.s,w=st.w;if(i!=s){st.s=i;st.w=0}const r=calc(en);st.s=s;st.w=w;return r},key:()=>st.s+'-'+st.w,gear:()=>{const w=SG[st.s].w[st.w];return w[2]?[w[2],w[3]]:null},fit(eq){const on=w=>w[2]&&eq[w[2]]&&w[3].test(eq[w[2]].n),W=SG[st.s].w;if(st.w&&on(W[st.w]))return;const i=Math.max(0,W.findIndex(on));if(i!=st.w){st.w=i;save();all(1)}},show(id,rows,o={}){const el=document.getElementById(id);bind(id);if(o.open&&open[id]==null)open[id]=true;const was=ctx[id],ib=o.inst?INS[o.inst]||8:0;if(ib&&(!was||was.inst!=o.inst)){if(!(ib==25&&st.v.ib==22))st.v.ib=ib;save()}ctx[id]={title:o.title,enc:o.enc,onAll:o.onAll,rows,other:o.other,inst:o.inst,ib};el.hidden=false;paint(id,!was||was.inst!=o.inst)},hide(id){const el=document.getElementById(id);if(ctx[id])ctx[id]=id=='r-mc'?{...ctx[id],off:1}:null;el.hidden=true;el.innerHTML=''}};
 }
-{// 魔力賦予模擬器
+{// 魔力賦予／改造模擬器
 const $=i=>document.getElementById('x-'+i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const V=[['melee','近距離武器'],['range','遠距離武器'],['magic','魔法武器'],['body','身體'],['def','頭、手、腳、盾牌'],['acc','飾品與翅膀'],['inst','樂器']];
 const CN={heavy:'重盔甲',light:'輕盔甲',cloth:'布甲',head:'頭',hand:'手',foot:'腳',shield:'盾牌',sword1:'單手劍',sword2:'雙手劍',axe:'斧頭',blunt:'鈍器',lance:'騎槍',handle:'手把',knuckle:'拳套',chain:'鎖鏈鐮刃',bow:'弓',xbow:'弩',gun:'雙槍',shuriken:'手裏劍',atlatl:'擲矛器',cylinder:'鋼瓶',scyl:'盾牌鋼瓶',wand:'魔杖',staff:'集魔杖',book:'魔導書',scythe:'大型鐮刀',orb:'水晶球',acc:'裝飾品',robe:'翅膀與長袍',inst:'樂器',tool:'工具'};
@@ -1289,7 +1306,7 @@ function tip(){const t=MV.tips.t[it.i],a=new Map(it.a.map(a=>[a[0],a[ql]])),pu=p
  $('im').innerHTML=MV.ic(it.y,96);$('tip').innerHTML=MV.tipBody(it.i,[...sl.map(c=>c?E[c.n].n:''),it.n].filter(Boolean).join(' '),{attr:L.join('')||' ',ench:en,mods:pu.map(([v,k])=>d(`${k}：${esc(v[0])}`,'bl')).join(''),own:sl.some(c=>c&&E[c.n].t.includes('專用'))})}
 const music=()=>{if(!MV.music)return;if(it.c!='inst'){MV.music.hide('x-mc');return}let t=0;sl.forEach(c=>{if(c)for(const[l,k]of lines(c.n))if(l[1]=='音樂技能效果'&&c.o[k])t+=c.v[k]});MV.music.show('x-mc',[['目前賦予',t]],{inst:it.i,other:1})};
 const calc=()=>{values();tip();music();save()};
-function all(){$('m').hidden=false;$('sum').textContent='魔力賦予模擬器：'+it.n;picker();slot(0);slot(1);upDraw();calc()}
+function all(){$('m').hidden=false;$('sum').textContent='魔力賦予／改造模擬器：'+it.n;picker();slot(0);slot(1);upDraw();calc()}
 const sec=document.getElementById('esim');
 $('q').oninput=$('c').oninput=$('z').oninput=picker;
 $('pk').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;choose(D.I.find(x=>x.i==b.dataset.i));const t=$('pk').scrollTop;all();$('pk').scrollTop=t;$('pk').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
@@ -1832,7 +1849,12 @@ function form(){const tt=TT(),s=skl(),id=s[0],g=gearOf(),wb=wbon(g),og=ogham(id)
  ${st.om=='m'?`<div class="fg" style="margin-top:10px"><label>歐甘組合<select data-ok><option value="">沒有發動</option>${cs.map((c,i)=>[0,1,2,3,4].map(t=>`<option value="${i}-${t}"${st.ok[cur]==i+'-'+t?' selected':''}>${esc(c.n)}（分數 ${t+5}）</option>`).join('')).join('')}</select></label>${ogIds(id).map(i=>{const a=ab.get(i);return inp(`${esc(a[1])}合計（${a[5]||'數值'}，單行最高 ${n2(a[4].at(-1))}）`,`data-ov="${i}"`,st.ov[i]||0,0,a[4].at(-1)*5)}).join('')}</div>`:`<p class="mu" style="margin-top:8px">${og.rawk>=0?`組合：${esc(og.nm)}（分數 ${og.rawk+5}）${og.use||cur==6&&og.ks==59105||cur==8&&og.ks==59140&&[59143,59144,59145].includes(id)?'':'，對目前技能沒有影響'}`:'沒有發動的組合'}。${(L=>L.length?L.join('、'):'沒有和目前技能相關的效果')(ogIds(id).filter(i=>og.get(i)).map(i=>esc(ab.get(i)[1])+' '+n2(og.get(i))+ab.get(i)[5]))}。</p>`}
  ${[3,8,7,4,6,10,9,1,5].includes(cur)?'<p class="mu" style="margin-top:6px">最大傷害、魔法攻擊力、鍊金術傷害這類固定數值的歐甘效果會直接反映在角色面板，這裡不重複加。</p>':''}
  <h3 style="font-size:17px;margin:16px 0 4px">歐甘組合：各階級分數的加成</h3><p class="mu" style="margin-bottom:8px">階級分數＝三顆歐甘的等級相加（菁英 1、史詩 2、大師 3）。黃色欄是目前發動的分數；「總傷害」列是目前選的技能和沒有組合時相比，含組合多出來的攻擊次數。</p><div id="c-sc"></div></section><button type="button" class="lk" data-rst>恢復預設值</button>`}
-function draw(){if(!S||!MV.arc)return;$('sum').textContent=`祕法技能傷害計算機：${ar().n}`;$('dd').innerHTML=MV.dd('ca',MV.arc.ar.map(a=>({v:a.i,n:a.n,h:MV.arcIc(a.i,30)})),cur,'祕法');const f=document.activeElement&&document.activeElement.dataset.f;form();result();if(f){const e=document.querySelector(`#dmg [data-f="${f}"]`);if(e)e.focus({preventScroll:true})}save()}
+// 覺醒終結技：每個祕法的「（韓服）」終結技（需覺醒等級 50），滑鼠移上去顯示技能資訊
+const finOf=id=>{const a=MV.arc&&MV.arc.ar.find(x=>x.i==id);return a&&a.s.find(s=>/（韓服）$/.test(s[1]))};
+MV.finTip=id=>{const a=MV.arc&&MV.arc.ar.find(x=>x.i==id),s=finOf(id);if(!s)return '';const nm=s[1].replace('（韓服）',''),L=s[3].split('\n'),need=L.filter(l=>/^（.*）$/.test(l)),body=L.filter(l=>!/^（.*）$/.test(l));
+  return `<div class="skh">${MV.arcIc(id,18)}技能資訊</div><div class="skb"><div class="skt">等級 1 ${esc(nm)}<small>${esc(a.n)}・覺醒終結技</small></div><div class="ski">${MV.ic(s[2],56)}</div><div class="skd">${body.map(l=>esc(l).replace(/([\d.,～%]+%|\d+(?:\.\d+)?m|\d+ ?分鐘|1 次)/g,'<b>$1</b>')).join('<br>')}</div><div class="skr"><h5>習得條件</h5>${need.map(l=>esc(l.replace(/[（）]/g,'').replace('以上為 1 級，',''))).join('<br>')||'祕法覺醒等級 50'}<br>韓服先行內容，技能名稱為暫譯</div></div>`};
+const finCard=()=>{const s=finOf(cur);if(!s)return '';const n=s[1].replace('（韓服）','');return `<div class="fnr"><span class="fnl">覺醒終結技</span><div class="fnc" data-fin="${cur}" tabindex="0" role="button" aria-label="${esc(ar().n)} 的覺醒終結技：${esc(n)}">${MV.ic(s[2],40)}<span><b>${esc(n)}</b><small>祕法覺醒等級 50 開放・滑鼠移上去看說明</small></span></div></div>`};
+function draw(){if(!S||!MV.arc)return;$('sum').textContent=`祕法技能傷害計算機：${ar().n}`;$('dd').innerHTML=MV.dd('ca',MV.arc.ar.map(a=>({v:a.i,n:a.n,h:MV.arcIc(a.i,30)})),cur,'祕法');$('fin').innerHTML=finCard();const f=document.activeElement&&document.activeElement.dataset.f;form();result();if(f){const e=document.querySelector(`#dmg [data-f="${f}"]`);if(e)e.focus({preventScroll:true})}save()}
 const sec=document.getElementById('dmg');
 sec.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.type!='number'&&t.type!='checkbox')return;const v=t.type=='checkbox'?(t.checked?1:0):num(t.value,+t.min,+t.max);if(d.p)st.p[d.p]=v;else if(d.x)st.x[d.x]=v;else if(d.bs)st.bs[d.bs]=v;else if(d.op)st.op[d.op]=v;else if(d.se)st.se[d.se]=v;else if(d.ov)st.ov[d.ov]=v;else if(d.ck)st.ck[d.ck]=v;else if(d.c)st.c[d.c]=v;else if(d.ct){st.ct[d.ct]=v;return}else if(d.tt)st.tt[cur]=v;else if(d.tn)st.tn[cur]=v;else return;result();save()});
 sec.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.ct){result();save();return}if(t.type=='number'){t.value=num(t.value,+t.min,+t.max);return}if(d.op&&t.tagName=='SELECT')st.op[d.op]=+t.value;else if('w'in d){st.w[cur]=+t.value;delete st.o[cur]}else if('o'in d)st.o[cur]=+t.value;else if(d.rl)st.rl[d.rl]=+t.value;else if(d.om)st.om=d.om;else if('ok'in d)st.ok[cur]=t.value;else if(d.c&&t.tagName=='SELECT')st.c[d.c]=d.c=='v'?+t.value:t.value;else return;draw()});
