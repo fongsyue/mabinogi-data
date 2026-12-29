@@ -111,6 +111,8 @@ footer{margin-top:30px;background:var(--soft);padding:22px 0;font-size:14px;colo
 :is(#tip,.tipx) .cl{display:grid;gap:15px;align-content:start}:is(#tip,.tipx) .cl:empty{display:none}#tip.wd{width:640px;grid-template-columns:1fr 1fr}#tip.wd header{grid-column:1/-1}
 .a .tp::after{content:none!important}.notip .tp[data-en]{cursor:help}:is(#tip,.tipx) .rd{color:#ff8f8a}:is(#tip,.tipx) .bl i{color:#a7a7a7}
 .tipx{background:#000;color:#fff;border:1px solid #6d6d6d;border-radius:4px;padding:12px;font-size:14px;line-height:1.5;display:grid;gap:13px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+
+:is(#tip,.tipx) .sdl{position:relative;margin-left:4px;padding-inline-start:44px}.sdl::before{content:'';position:absolute;left:0;top:-10px;height:calc(50% + 10px);width:38px;border-left:1.5px dashed currentColor;border-bottom:1.5px dashed currentColor;opacity:.85}
 .mc{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:2px solid var(--pre);padding:12px 0 10px;margin-bottom:4px}
 .mh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}:is(#rec,#esim) .mh h3.mk{font-size:22px;margin:0;margin-inline-end:auto}.mh label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);white-space:nowrap}
 .mc :is(select,input[type=number]){font-size:16px;min-height:40px;width:auto;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:4px 10px}.mc button{min-height:40px;border:1.5px solid var(--pre);border-radius:8px;background:none;color:var(--pre);padding:4px 14px;font-weight:500}
@@ -803,7 +805,7 @@ ${x.f?`<div class="m"><h4>結尾素材<span>到 99% 後放一次</span></h4><ul>
 ${x.v?`<details class="co"><summary>指定顏色的結尾材料（${x.v.length} 種）</summary>${x.v.map(v=>`<p>${v[0].length?`<span class="sw">${v[0].map(h=>`<i style="background:#${/^[0-9a-f]{6}$/i.test(h)?h:'888888'}"></i>`).join('')}</span>`:''}${v[1].map(m=>mt(m[0],1)+'×'+m[1]).join('、')}</p>`).join('')}</details>`:''}
 <p class="n">取得方式：${x.w?esc(x.w)+(x.wk?'（陸服資料）':''):'未收錄'}${x.x?`　需${x.x}條件`:''}</p>
 ${x.a?`<table class="sv"><thead><tr><th>素質</th><th>基礎</th><th>最低～最高</th></tr></thead><tbody>${x.a.map(a=>`<tr${a[2]!=a[3]?' class="rn"':''}><th scope="row">${D.st[a[0]][0]}</th><td>${a[1]?nf(a[1],D.st[a[0]][1]):'—'}</td><td>${a[2]!=a[3]?rg(a[2],a[3],D.st[a[0]][1]):'固定'}</td></tr>`).join('')}</tbody></table>`:''}${x.ar?`<p class="st"><span>祕法綜合等級 <b>${x.ar}</b> 以上才能穿戴</span></p>`:''}
-${x.e?`<p class="st">${x.e.map(e=>`<span>組合效果 <b>${esc(e[0])} ${e[1]==e[2]?e[1]:e[1]+'～'+e[2]}</b>${D.sd[e[0]]&&!x.k?`（滿 10 點：${esc(D.sd[e[0]])}）`:''}</span>`).join('')}</p>`:''}
+${x.e?`<p class="st">${x.e.map(e=>`<span>組合效果 <b>${esc(e[0])} ${e[1]==e[2]?e[1]:e[1]+'～'+e[2]}</b>${e[3]?`（滿 10 點：${esc(e[3])}）`:D.sd[e[0]]&&!x.k?`（滿 10 點：${esc(D.sd[e[0]])}）`:''}</span>`).join('')}</p>`:''}
 ${x.u!=null?`<details class="x"><summary>改造模擬（${x.um} 個階段${x.gm?'＋寶石改造':''}${x.em?`，特別改造最高 ${x.em} 階`:''}）</summary></details>`:`<p class="st">不能改造${x.em?`，可特別改造最高 ${x.em} 階`:''}</p>`}<div class="ln">${EN[x.c]?`<a class="en" href="#${EN[x.c]}">查${CN[x.c]}${x.c=='inst'?'專用':'可用'}的賦予</a>`:''}${EN[x.c]&&(x.gl&&!MV.hid(x)||x.c=='acc')?'<button type="button" class="en" data-esim>模擬魔力賦予</button>':''}${x.z=='靈魂解放者'||x.k==2?'<button type="button" class="en" data-sim>加入材料模擬器</button>':''}</div></article>`}
 function draw(){if(sk[2]&&sk[2].r)$('ct').value='mat';const q=norm($('q').value).trim().split(/\s+/).filter(Boolean),ct=$('ct').value,se=$('se').value,lv=$('lv').value,up=$('up').value,kr=$('kr').value,so=$('so').value;
  const dk=sk[0]=='dusk',dl=$('dl').value;$('dk').hidden=!dk;
@@ -1140,7 +1142,7 @@ function body(nm,t,o={}){
  '</div><div class="cl">'+box('魔力賦予',o.ench||(t.f?ln('可魔力賦予','gy'):''))+
  box('改造',(o.mods||'')+(t.m?ln(`可一般改造（最多 ${t.m[0]} 次${t.m[1]?`，寶石 ${t.m[1]} 次`:''}）`,'gy'):'')+(t.e?ln(`可特殊改造（最多 ${t.e} 階段）`,'gy'):''))+
  box('細緻工匠',t.c?ln('可細工','gy'):'')+
- box('套裝道具',(t.s||[]).map(s=>ln(`• ${esc(s[0])} +${s[1]==s[2]?s[1]:s[1]+'~'+s[2]}`,'lg')+(s[3]?ln('- '+br(s[3]).replace(/<br>/g,'<br>- '),'gy su'):'')).join(''))+
+ box('套裝效果',(t.s||[]).map(s=>ln(`• ${esc(s[0])} +${s[1]==s[2]?s[1]:s[1]+'~'+s[2]}`,'lg')+(s[3]?ln(br(s[3]),'gy su sdl'):'')).join(''))+
  `<footer>${t.d?`<p>${br(t.d)}</p>`:''}${t.b?ln((t.b[0]?`商店購買價：${t.b[0]}<br>`:'')+(t.b[1]?`商店販售價：${t.b[1]}`:''),'de'):''}${t.k?ln('韓服道具，名稱與說明為暫譯','gy'):''}</footer></div>`}
 function at(x,y){const w=B.offsetWidth,h=B.offsetHeight,W=document.documentElement.clientWidth,H=innerHeight;let l=x+18,t=y+18;if(l+w>W-8)l=x-w-14;if(l<8)l=Math.max(8,Math.min(W-w-8,x-w/2));if(t+h>H-8)t=H-h-8;B.style.left=l+'px';B.style.top=Math.max(8,t)+'px'}
 function show(el,x,y,m){if(cur!==el){const h=html(el);if(!h)return hide();B.innerHTML=h;B.scrollTop=0}cur=el;by=m;B.classList.toggle('tc',m=='t');B.hidden=false;B.classList.remove('wd');if(B.scrollHeight>innerHeight-16&&innerWidth>700)B.classList.add('wd');at(x,y)}
